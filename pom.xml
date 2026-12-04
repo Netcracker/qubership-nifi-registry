@@ -81,7 +81,7 @@
         <spring-framework.version>7.1.0</spring-framework.version>
         <!--test libraries versions-->
         <testcontainers.version>1.21.4</testcontainers.version>
-        <junit.jupiter.version>5.14.4</junit.jupiter.version>
+        <junit.jupiter.version>5.14.5</junit.jupiter.version>
         <mockito.version>4.11.0</mockito.version>
         <jgit.version>7.8.1.202611041320-r</jgit.version>
         <!--plugin versions-->
