@@ -1,13 +1,13 @@
 lockfile_version: '1'
-generated_at: '2026-12-09T14:10:22.464126+00:00'
+generated_at: '2026-12-09T14:12:45.651177+00:00'
 apm_version: 0.35.0
 dependencies:
 - repo_url: netcracker/qubership-ai-packages
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: final-review
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.3.0
   virtual_path: agent-packages/final-review
   is_virtual: true
@@ -33,8 +33,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: javadoc-authoring
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.5.0
   virtual_path: agent-packages/javadoc-authoring
   is_virtual: true
@@ -56,8 +56,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: qubership-repo-essentials
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.4.0
   virtual_path: agent-packages/qubership-repo-essentials
   is_virtual: true
@@ -73,8 +73,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: test-authoring
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.4.0
   virtual_path: agent-packages/test-authoring
   is_virtual: true
@@ -228,8 +228,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: apm-authoring
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.3.0
   virtual_path: agent-packages/apm-authoring
   is_virtual: true
@@ -253,8 +253,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: change-description-authoring
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.9.0
   virtual_path: agent-packages/change-description-authoring
   is_virtual: true
@@ -282,8 +282,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: docs-page-authoring
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.1.0
   virtual_path: agent-packages/docs-page-authoring
   is_virtual: true
@@ -307,8 +307,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: english-us-developer-style
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 2.2.0
   virtual_path: agent-packages/english-us-developer-style
   is_virtual: true
@@ -332,8 +332,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: markdown-line-length-120
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.0.1
   virtual_path: agent-packages/markdown-line-length-120
   is_virtual: true
@@ -450,8 +450,8 @@ dependencies:
   materialization_repo_url: Netcracker/qubership-ai-packages
   name: agent-instruction-authoring
   host: github.com
-  resolved_commit: a0011aa9af8330ae293d069281b7e43f8fe95d80
-  resolved_ref: a0011aa9af8330ae293d069281b7e43f8fe95d80
+  resolved_commit: 495e3376556e838970f6e567662c91dcae415639
+  resolved_ref: 495e3376556e838970f6e567662c91dcae415639
   version: 1.0.0
   virtual_path: agent-packages/agent-instruction-authoring
   is_virtual: true
