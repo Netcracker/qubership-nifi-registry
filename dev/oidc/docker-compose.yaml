@@ -13,7 +13,7 @@ services:
       - KEYSTORE_PASSWORD_NIFI_REG=${KEYSTORE_PASSWORD}
       - TRUSTSTORE_PASSWORD=${TRUSTSTORE_PASSWORD}
   nifi-registry:
-    image: ghcr.io/netcracker/qubership-nifi-registry:latest@sha256:6d240ad9839c40f87918791ba25b7704dc53a7ba712fef4fecdced9d980085fb
+    image: ghcr.io/netcracker/qubership-nifi-registry:latest@sha256:917f8ef72db251df91039d3b4f567d4732a9e9f453b56d6a5756cbc23fc375b3
     restart: always
     depends_on:
       nifi-toolkit:
@@ -60,7 +60,7 @@ services:
       timeout: 5s
       retries: 3
   postgresql:
-    image: postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636
+    image: postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
     volumes:
       - pg-db:/var/lib/postgresql/data/pgdata
     environment:
@@ -77,7 +77,7 @@ services:
       timeout: 5s
       retries: 20
   postgresql-init:
-    image: postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636
+    image: postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
     restart: on-failure:3
     depends_on:
       postgresql:
@@ -89,7 +89,7 @@ services:
     entrypoint: psql
     command: "-h postgresql -p 5432 -U postgres -f /tmp/init-scripts/init.sql"
   keycloak:
-    image: keycloak/keycloak:26.8.1@sha256:3f3c5f8e03c614774b4bd9173b88391fefa4153bfc010d8012d59ad825377332
+    image: keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
     hostname: keycloak
     restart: on-failure:3
     depends_on:
