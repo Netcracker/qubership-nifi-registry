@@ -53,14 +53,11 @@
       "groupName": "Jackson"
     },
     {
-      "description": [
-        "Spring Framework and Spring Cloud patches follow the same Spring Boot line and are released days apart, so one PR updates both.",
-        "Only patches are grouped: a new Spring Cloud release train needs a newer Spring Boot, which waits for dashboard approval, and would hold back the Spring Framework patch in the same PR."
-      ],
+      "description": "A Spring Boot minor upgrade can require a new Spring Cloud release train. Renovate treats that train as a major update, so keep both update types in one PR.",
       "matchManagers": ["maven"],
-      "matchPackageNames": ["org.springframework:*", "org.springframework.cloud:*"],
-      "matchUpdateTypes": ["patch"],
-      "groupName": "Spring"
+      "matchPackageNames": ["org.springframework.boot:*", "org.springframework.cloud:*"],
+      "groupName": "Spring Boot and Spring Cloud",
+      "separateMajorMinor": false
     },
     {
       "description": "Autotests generate certificates with nifi-toolkit 1.28.1. Newer versions do not work.",
