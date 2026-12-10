@@ -75,7 +75,7 @@
         <commons-io.version>2.22.0</commons-io.version>
         <lombok.version>1.18.48</lombok.version>
         <nifi.version>2.12.0</nifi.version>
-        <hikari.cp.version>5.1.0</hikari.cp.version>
+        <hikari.cp.version>7.1.0</hikari.cp.version>
         <json.smart.version>2.6.1</json.smart.version>
         <jackson.databind.version>2.23.0</jackson.databind.version>
         <spring-framework.version>7.1.0</spring-framework.version>
