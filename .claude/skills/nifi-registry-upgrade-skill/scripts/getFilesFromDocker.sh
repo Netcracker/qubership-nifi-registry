@@ -1,49 +1,34 @@
 #!/usr/bin/env bash
-set -Eeuo pipefail
+set -euo pipefail
+
 if [[ $# -ne 2 ]]; then
-    echo "Error: Incorrect number of arguments."
-    echo "Usage: $0 <old_nifi_version> <new_nifi_version>"
-    echo "Example: $0 1.27.0 2.0.0"
+    echo "Usage: $0 <old_version[@sha256:digest]> <new_version[@sha256:digest]>" >&2
     exit 1
 fi
-OLD_VER="$1"
-NEW_VER="$2"
-BASE_DIR="upgrade-temp-data/nifi-registry-files-to-compare"
 
-echo "Creating directory structure..."
-mkdir -p "${BASE_DIR}/scripts/${OLD_VER}" \
-        "${BASE_DIR}/scripts/${NEW_VER}" \
-        "${BASE_DIR}/config/${OLD_VER}" \
-        "${BASE_DIR}/config/${NEW_VER}"
+extract_files_for_version() (
+    local ref="$1" version="${1%%@*}"
+    local base_dir="upgrade-temp-data/nifi-registry-files-to-compare"
+    local scripts_dir="$base_dir/scripts/$version" config_dir="$base_dir/config/$version"
+    local container
 
-extract_files_for_version() {
-    local ver="$1"
-    local image="apache/nifi-registry:${ver}"
-    local s_dir="${BASE_DIR}/scripts/${ver}"
-    local c_dir="${BASE_DIR}/config/${ver}"
+    if [[ ! "$ref" =~ ^[0-9]+\.[0-9]+\.[0-9]+(@sha256:[0-9a-f]{64})?$ ]]; then
+        echo "Invalid NiFi Registry image reference: $ref" >&2
+        return 1
+    fi
 
-    echo -e "\nProcessing ${image}..."
+    mkdir -p "$scripts_dir" "$config_dir"
+    echo "Extracting reference files from apache/nifi-registry:$ref"
+    container=$(docker create "apache/nifi-registry:$ref")
+    trap 'docker rm -f "$container" >/dev/null || true' EXIT
 
-    local cid
-    cid=$(docker create "$image") || {
-        echo "Error: Failed to create container for ${image}."
-        exit 1
-    }
+    docker cp "$container:/opt/nifi-registry/scripts/." "$scripts_dir/"
+    docker cp "$container:/opt/nifi-registry/nifi-registry-current/conf/." "$config_dir/"
+    if [[ ! -s "$config_dir/logback.xml" || ! -s "$config_dir/nifi-registry.properties" ]]; then
+        echo "Missing NiFi Registry configuration files in apache/nifi-registry:$ref" >&2
+        return 1
+    fi
+)
 
-    echo "Copying scripts..."
-    docker cp "${cid}:/opt/nifi-registry/scripts/." "${s_dir}/" 2>/dev/null || echo "Warning: /opt/nifi-registry/scripts not found"
-
-    echo "Copying configs..."
-    docker cp "${cid}:/opt/nifi-registry/nifi-registry-current/conf/." "${c_dir}/" 2>/dev/null || echo "Warning: /opt/nifi-registry/nifi-registry-current/conf not found"
-
-    echo "Removing temporary container ${cid}..."
-    docker rm -f "$cid" &>/dev/null || true
-}
-
-echo "Starting extraction for versions: ${OLD_VER} and ${NEW_VER}"
-extract_files_for_version "$OLD_VER"
-extract_files_for_version "$NEW_VER"
-
-echo -e "\nDone! Files saved in '${BASE_DIR}/'"
-echo "Resulting structure:"
-find "${BASE_DIR}" -type f | sort
+extract_files_for_version "$1"
+extract_files_for_version "$2"
