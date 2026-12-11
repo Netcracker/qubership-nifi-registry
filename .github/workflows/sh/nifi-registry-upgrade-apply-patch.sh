@@ -34,7 +34,7 @@ main() {
     local patch_file="$patch_dir/changes.patch"
     local body_file="$patch_dir/pr-body.md"
     local signature_file="$patch_dir/agent-signature.md"
-    local draft run_url
+    local draft run_url artifact_files
 
     git apply --numstat "$patch_file" | check_binary_files "The patch"
     git apply --summary "$patch_file" | check_special_entries "The patch"
@@ -53,13 +53,15 @@ main() {
 
     # Without the report the agent may have stopped partway, so the pull request opens as a draft.
     draft=false
+    artifact_files="upgrade report and reference files"
     if [ ! -s "$body_file" ]; then
         echo "The agent did not write a report. Review the changes against nifi-registry-upgrade-skill manually." >"$body_file"
         draft=true
+        artifact_files="reference files"
     fi
     run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-    printf '\n---\n\nThe upgrade report and reference files are in the upgrade-temp-data artifact of %s\n' \
-        "[workflow run $GITHUB_RUN_ID]($run_url)." >>"$body_file"
+    printf '\n---\n\nThe %s are in the upgrade-temp-data artifact of %s\n' \
+        "$artifact_files" "[workflow run $GITHUB_RUN_ID]($run_url)." >>"$body_file"
     if [ -s "$signature_file" ]; then
         printf '\n' >>"$body_file"
         cat "$signature_file" >>"$body_file"

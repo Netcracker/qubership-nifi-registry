@@ -78,7 +78,7 @@ run_apply() {
         bash "$SH_DIR/nifi-registry-upgrade-apply-patch.sh"
 }
 
-RUN_LINK_LINE="The upgrade report and reference files are in the upgrade-temp-data artifact of \
+RUN_LINK_LINE="are in the upgrade-temp-data artifact of \
 [workflow run 42](https://github.com/owner/repo/actions/runs/42)."
 
 # Paths the upgrade may not change, at least one per protected pattern, and one with a non-ASCII character. The
@@ -284,7 +284,7 @@ test_apply_applies_the_patch_and_completes_the_description() {
     run_apply
     assert_eq 0 "$STATUS" "exit status, output: $OUTPUT"
     assert_eq two "$(cat docs/a.txt)" "docs/a.txt"
-    assert_eq "$(printf 'The report\n\n---\n\n%s\n\n<sub>sig</sub>' "$RUN_LINK_LINE")" \
+    assert_eq "$(printf 'The report\n\n---\n\nThe upgrade report and reference files %s\n\n<sub>sig</sub>' "$RUN_LINK_LINE")" \
         "$(cat "$TEST_ROOT/patch/pr-body.md")" "description"
     assert_eq false "$(output_value "$TEST_ROOT/github-output" draft)" "draft"
     assert_eq opencode/test-model "$(output_value "$TEST_ROOT/github-output" model)" "model"
@@ -298,7 +298,7 @@ test_apply_without_a_report_opens_a_draft() {
     run_apply
     assert_eq 0 "$STATUS" "exit status, output: $OUTPUT"
     assert_eq "$(printf 'The agent did not write a report. Review the changes against nifi-registry-upgrade-skill manually.%s' \
-        "$(printf '\n\n---\n\n%s' "$RUN_LINK_LINE")")" "$(cat "$TEST_ROOT/patch/pr-body.md")" "description"
+        "$(printf '\n\n---\n\nThe reference files %s' "$RUN_LINK_LINE")")" "$(cat "$TEST_ROOT/patch/pr-body.md")" "description"
     assert_eq true "$(output_value "$TEST_ROOT/github-output" draft)" "draft"
 }
 
