@@ -11,7 +11,7 @@
       "url" : "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
     "title" : "Apache NiFi Registry REST API",
-    "version" : "2.12.0"
+    "version" : "2.13.0"
   },
   "paths" : {
     "/about" : {
@@ -241,7 +241,7 @@
     },
     "/access/token/identity-provider/test" : {
       "post" : {
-        "description" : "Tests the format of the credentials against this identity provider without preforming authentication on the credentials to validate them. The user credentials should be passed in a format understood by the custom identity provider as defined by 'GET /access/token/identity-provider/usage'.",
+        "description" : "Tests the format of the credentials against this identity provider without performing authentication on the credentials to validate them. The user credentials should be passed in a format understood by the custom identity provider as defined by 'GET /access/token/identity-provider/usage'.",
         "operationId" : "testIdentityProviderRecognizesCredentialsFormat",
         "responses" : {
           "200" : {
@@ -2205,7 +2205,7 @@
             "description" : "Client could not be authenticated."
           }
         },
-        "summary" : "Get configration",
+        "summary" : "Get configuration",
         "tags" : [ "Config" ],
         "x-access-policy" : {
           "action" : "read",
@@ -4502,7 +4502,39 @@
             "readOnly" : true
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "name" : {
             "type" : "string",
@@ -4550,7 +4582,39 @@
             "readOnly" : true
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "modifiedTimestamp" : {
             "type" : "integer",
@@ -4689,7 +4753,39 @@
             "type" : "string"
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "versionMetadata" : {
             "$ref" : "#/components/schemas/BundleVersionMetadata"
@@ -4763,7 +4859,39 @@
             "minLength" : 1
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "sha256" : {
             "type" : "string",
@@ -5492,10 +5620,74 @@
             "description" : "Whether or not the extension has additional detail documentation"
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "linkDocs" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "A WebLink to the documentation for this extension.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "name" : {
             "type" : "string",
@@ -5563,7 +5755,39 @@
             "description" : "The group id"
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           }
         }
       },
@@ -5575,7 +5799,39 @@
             "description" : "The name of the bucket"
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           }
         }
       },
@@ -5591,7 +5847,39 @@
             "description" : "The group id"
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           }
         }
       },
@@ -5599,13 +5887,109 @@
         "type" : "object",
         "properties" : {
           "downloadLink" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "The WebLink to download this version of the extension bundle.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "extensionsLink" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "The WebLink to view the metadata about the extensions contained in the extension bundle.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "sha256Link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "The WebLink to retrieve the SHA-256 digest for this version of the extension bundle.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "sha256Supplied" : {
             "type" : "boolean",
@@ -5634,7 +6018,39 @@
             "description" : "The group id"
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "timestamp" : {
             "type" : "integer",
@@ -5708,41 +6124,6 @@
             "type" : "string"
           }
         }
-      },
-      "Link" : {
-        "type" : "object",
-        "description" : "An WebLink to this entity.",
-        "properties" : {
-          "params" : {
-            "type" : "object",
-            "additionalProperties" : {
-              "type" : "string"
-            }
-          },
-          "rel" : {
-            "type" : "string"
-          },
-          "rels" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
-          "title" : {
-            "type" : "string"
-          },
-          "type" : {
-            "type" : "string"
-          },
-          "uri" : {
-            "type" : "string",
-            "format" : "uri"
-          },
-          "uriBuilder" : {
-            "$ref" : "#/components/schemas/UriBuilder"
-          }
-        },
-        "readOnly" : true
       },
       "ListenPortDefinition" : {
         "type" : "object",
@@ -6241,9 +6622,6 @@
           }
         }
       },
-      "UriBuilder" : {
-        "type" : "object"
-      },
       "UseCase" : {
         "type" : "object",
         "description" : "Zero or more documented use cases for how the extension may be used",
@@ -6603,7 +6981,39 @@
             "readOnly" : true
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "modifiedTimestamp" : {
             "type" : "integer",
@@ -6773,7 +7183,39 @@
             "minLength" : 1
           },
           "link" : {
-            "$ref" : "#/components/schemas/Link"
+            "type" : "object",
+            "description" : "An WebLink to this entity.",
+            "properties" : {
+              "params" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              },
+              "rel" : {
+                "type" : "string"
+              },
+              "rels" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              },
+              "uri" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uriBuilder" : {
+                "type" : "object"
+              }
+            },
+            "readOnly" : true
           },
           "timestamp" : {
             "type" : "integer",
@@ -7218,6 +7660,15 @@
             "type" : "string",
             "description" : "The Scheduled State of the Process Group, if the group is configured to use the Stateless Execution Engine. Otherwise, this value has no relevance.",
             "enum" : [ "ENABLED", "DISABLED", "RUNNING" ]
+          },
+          "statelessFlowFileContentInMemoryHeapPercentage" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "The maximum percentage of the Java heap to use for buffering FlowFile content when the Process Group is run using the Stateless Engine, from 0 to 90. A value of 0 means zero percent of the heap. When this value is not set, only the data size limit is used. When both this value and the data size maximum are set, the smaller of the two limits is used. The default is 0."
+          },
+          "statelessFlowFileContentInMemoryMax" : {
+            "type" : "string",
+            "description" : "The maximum amount of FlowFile content to buffer in memory when the Process Group is run using the Stateless Engine, as a data size such as \"4 GB\". A value of \"0 B\" means zero bytes. When this value is not set, only the heap percentage limit is used. When both this value and the heap percentage are set, the smaller of the two limits is used."
           },
           "statelessFlowTimeout" : {
             "type" : "string",
