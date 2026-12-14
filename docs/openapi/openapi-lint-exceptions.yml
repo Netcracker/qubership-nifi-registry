@@ -1,0 +1,65 @@
+# Existing Spectral warnings in the generated Apache NiFi Registry 2.12.0 OpenAPI spec.
+exceptions:
+  - registryVersion: 2.12.0
+    linter: spectral
+    ruleset: default-openapi-3-0
+    issues:
+      - severity: warning
+        code: operation-success-response
+        path: [paths, /about, get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents the successful response under default.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, /buckets/fields, get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents the successful response under default.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, '/bundles/{bundleId}/versions/{version}/extensions/{name}/docs', get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents only error responses for this operation.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, '/bundles/{bundleId}/versions/{version}/extensions/{name}/docs/additional-details', get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents only error responses for this operation.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, '/extension-repository/{bucketName}/{groupId}/{artifactId}/{version}/extensions/{name}/docs', get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents only error responses for this operation.
+      - severity: warning
+        code: operation-success-response
+        path:
+          - paths
+          - '/extension-repository/{bucketName}/{groupId}/{artifactId}/{version}/extensions/{name}/docs/additional-details'
+          - get
+          - responses
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents only error responses for this operation.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, '/extension-repository/{bucketName}/{groupId}/{artifactId}/{version}/sha256', get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents only error responses for this operation.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, '/extension-repository/{groupId}/{artifactId}/{version}/sha256', get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents only error responses for this operation.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, /flows/fields, get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents the successful response under default.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, /items/fields, get, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents the successful response under default.
+      - severity: warning
+        code: operation-success-response
+        path: [paths, /policies, post, responses]
+        message: Operation must have at least one "2xx" or "3xx" response.
+        reason: The generated Registry spec documents the successful response under default.
