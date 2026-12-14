@@ -33,12 +33,14 @@ For "Update OpenAPI specification", pass '-Dexec.args=--output-dir ./docs/openap
 Leave changes in the working tree for the workflow to open the pull request. Change only
 product files required for this upgrade. At the repository root, edit only Dockerfile and
 pom.xml. Leave agent instructions, CI, repository settings, and linter configuration alone.
-Record anything that needs human input in the report.
 
-Write the pull request description to $report_file in six lines or fewer. Explain why the
-upgrade is needed, summarize any decisions that require reviewer attention, and list the
-verification commands you ran and their results. Omit a file list and leave out headings
-when the description fits in two paragraphs.
+Write the pull request description to $report_file in about 10 lines before the workflow
+adds its footer. State the current and target versions.
+Include any compatibility impact or concrete reviewer action and omit the file list.
+Use one line per material check with its name, outcome, and any coverage gap. Identify
+checks left to PR CI as pending. Omit commands, flags, and routine warnings.
+Use plain paragraphs when the description fits in two. Otherwise use only the headings
+"What" and "Testing" at level two, and omit empty sections.
 EOF
 )
 
