@@ -1,3 +1,3 @@
-# qubership-nifi Claude Code instructions
+# qubership-nifi-registry Claude Code instructions
 
 @AGENTS.md
