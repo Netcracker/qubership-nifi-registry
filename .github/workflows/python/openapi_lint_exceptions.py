@@ -1,9 +1,8 @@
-from collections import Counter
 import json
+from collections import Counter
 from pathlib import Path
 
 from openapi_exceptions import is_nonempty_string, load_exception_groups, write_exception_groups
-
 
 APPROVED_LINT_EXCEPTIONS_PATH = Path(__file__).resolve().parents[3] / "docs/openapi/openapi-lint-exceptions.yml"
 LINT_SEVERITIES = ("error", "warning")

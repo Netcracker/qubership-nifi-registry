@@ -1,10 +1,12 @@
 import pytest
 import yaml
-
 from openapi_exceptions import (
-    APPROVED_EXCEPTIONS_PATH, REASON_PLACEHOLDER, apply_exceptions, load_exception_groups, load_exceptions,
+    APPROVED_EXCEPTIONS_PATH,
+    REASON_PLACEHOLDER,
+    apply_exceptions,
+    load_exception_groups,
+    load_exceptions,
 )
-
 
 UPGRADE = {"previousRegistryVersion": "2.9.0", "currentRegistryVersion": "2.10.0"}
 OPERATION = {"method": "post", "path": "/nifi-api/controller/controller-services"}

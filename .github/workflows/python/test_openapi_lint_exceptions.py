@@ -2,13 +2,14 @@ from collections import Counter
 
 import pytest
 import yaml
-
 from openapi_exceptions import load_exception_groups
 from openapi_lint_exceptions import (
-    APPROVED_LINT_EXCEPTIONS_PATH, REASON_PLACEHOLDER, apply_lint_exceptions, load_lint_exceptions,
+    APPROVED_LINT_EXCEPTIONS_PATH,
+    REASON_PLACEHOLDER,
+    apply_lint_exceptions,
+    load_lint_exceptions,
     unused_lint_exceptions,
 )
-
 
 SCOPE = {"registryVersion": "2.12.0", "linter": "spectral", "ruleset": "default-openapi-3-0"}
 FINDING = {

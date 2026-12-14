@@ -1,27 +1,31 @@
 import argparse
 import base64
-from collections import Counter
-from contextlib import suppress
-from dataclasses import dataclass
 import http.client
-from http.cookies import SimpleCookie
 import io
 import json
 import os
-from pathlib import Path
 import socket
 import sys
-from threading import Timer
 import time
-from urllib.parse import quote, urlencode
 import uuid
 import zipfile
+from collections import Counter
+from contextlib import suppress
+from dataclasses import dataclass
+from http.cookies import CookieError, SimpleCookie
+from pathlib import Path
+from threading import Timer
+from urllib.parse import quote, urlencode
 
 from openapi_exceptions import APPROVED_EXCEPTIONS_PATH, apply_exceptions, load_exceptions, read_exception_header
 from openapi_lint_exceptions import (
-    APPROVED_LINT_EXCEPTIONS_PATH, LINT_SEVERITIES, apply_lint_exceptions, load_lint_exceptions, unused_lint_exceptions,
+    APPROVED_LINT_EXCEPTIONS_PATH,
+    LINT_SEVERITIES,
+    apply_lint_exceptions,
+    load_lint_exceptions,
+    unused_lint_exceptions,
 )
-
+from yaml import YAMLError
 
 # The specs can declare the same NiFi Registry version and still need distinct APIHUB drafts.
 BASELINE = "0.0.1"
@@ -35,6 +39,9 @@ CHECK_BUDGET = 240
 COMPARISON_CUTOFF = 260
 LINT_IN_PROGRESS = "inProgress"
 PAGE_SIZE = 100
+# Malformed APIHUB responses can fail while decoding JSON or reading its fields.
+APIHUB_ERRORS = (OSError, http.client.HTTPException, RuntimeError, ValueError, TypeError, LookupError, AttributeError)
+CHECK_ERRORS = (*APIHUB_ERRORS, OverflowError, YAMLError)
 LINT_PROPOSAL = "proposed-openapi-lint-exceptions.yml"
 COMPATIBILITY_PROPOSAL = "proposed-openapi-compatibility-exceptions.yml"
 FOLLOWUP_COMPATIBILITY_PROPOSAL = "next-openapi-compatibility-exceptions.yml"
@@ -276,7 +283,7 @@ def read_breaking_details(client, endpoint, query, operations, deadline):
                     raise RuntimeError(
                         f"APIHUB returned {len(operation['issues'])} of {expected} breaking issue details"
                     )
-        except Exception as error:
+        except APIHUB_ERRORS as error:
             operation["detailError"] = repr(error)
             incomplete_operations += 1
             if time.monotonic() >= deadline.expires_at:
@@ -348,7 +355,7 @@ def check_candidate(client, package, reports, versions, exceptions_path, baselin
         if active_lint:
             messages.append("Review the proposed lint exceptions YAML in the openapi-reports artifact.")
             failures["lint"] = f"Unapproved lint findings (errors {errors}, warnings {warnings})"
-    except Exception as error:
+    except CHECK_ERRORS as error:
         messages.append("Lint did not complete. See the check diagnostics.")
         failures["lint"] = repr(error)
 
@@ -361,7 +368,7 @@ def check_candidate(client, package, reports, versions, exceptions_path, baselin
             if unmatched:
                 messages.append("Review the proposed exceptions YAML in the openapi-reports artifact.")
                 failures["compatibility"] = f"Unapproved breaking finding count = {unmatched}"
-        except Exception as error:
+        except CHECK_ERRORS as error:
             messages.append("Compatibility check did not complete. See the check diagnostics.")
             failures["compatibility"] = repr(error)
     elif "compatibility" not in failures:
@@ -398,13 +405,13 @@ def run(work_dir, reports, exceptions_path):
             versions["previousRegistryVersion"] = spec_version(previous)
             client.publish(package, BASELINE, previous, budget)
             baseline = BASELINE
-        except Exception as error:
+        except APIHUB_ERRORS as error:
             messages.append("Compatibility check could not prepare the baseline. See the check diagnostics.")
             failures["compatibility"] = repr(error)
     write_report(reports, "spec-versions", versions)
     try:
         client.publish(package, CANDIDATE, current, budget, baseline)
-    except Exception as error:
+    except APIHUB_ERRORS as error:
         messages.append("APIHUB could not publish the candidate spec. See the check diagnostics.")
         failures["publication"] = repr(error)
     else:
@@ -444,7 +451,7 @@ def main():
     try:
         clear_generated_reports(reports, args.exceptions)
         return run(work_dir, reports, args.exceptions)
-    except Exception as error:
+    except (*CHECK_ERRORS, CookieError) as error:
         write_report(reports, "check-failures", {"setup": repr(error)})
         print(f"OpenAPI check setup failed: {error!r}", file=sys.stderr)
         with suppress(OSError):

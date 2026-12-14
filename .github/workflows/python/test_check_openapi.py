@@ -1,25 +1,23 @@
 import base64
+import io
+import json
+import sys
+import zipfile
 from collections import deque
 from contextlib import suppress
 from dataclasses import dataclass, field
 from email import policy
 from email.parser import BytesParser
-import io
-import json
 from socketserver import StreamRequestHandler, TCPServer
-import sys
 from threading import Event, Thread
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
-import zipfile
-
-import pytest
-import yaml
 
 import check_openapi
+import pytest
+import yaml
 from openapi_exceptions import REASON_PLACEHOLDER
 from openapi_lint_exceptions import REASON_PLACEHOLDER as LINT_REASON_PLACEHOLDER
-
 
 PACKAGE = "/api/v2/packages/CI.REGISTRY"
 PUBLISH = f"{PACKAGE}/publish"

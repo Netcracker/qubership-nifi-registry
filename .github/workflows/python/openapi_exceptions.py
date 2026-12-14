@@ -1,9 +1,8 @@
-from itertools import takewhile
 import json
+from itertools import takewhile
 from pathlib import Path
 
 import yaml
-
 
 APPROVED_EXCEPTIONS_PATH = Path(__file__).resolve().parents[3] / "docs/openapi/openapi-compatibility-exceptions.yml"
 VERSION_FIELDS = ("previousRegistryVersion", "currentRegistryVersion")
