@@ -13,7 +13,7 @@ services:
       - KEYSTORE_PASSWORD_NIFI_REG=${KEYSTORE_PASSWORD}
       - TRUSTSTORE_PASSWORD=${TRUSTSTORE_PASSWORD}
   nifi-registry:
-    image: ghcr.io/netcracker/qubership-nifi-registry:latest@sha256:917f8ef72db251df91039d3b4f567d4732a9e9f453b56d6a5756cbc23fc375b3
+    image: ghcr.io/netcracker/qubership-nifi-registry:latest@sha256:d4635806f922a6482602b86dae2616bb1113ef3adda371188d8e397d44ad092e
     depends_on:
       nifi-toolkit:
         condition: service_completed_successfully
