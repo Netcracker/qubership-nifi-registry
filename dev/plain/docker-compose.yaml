@@ -1,7 +1,7 @@
 ---
 services:
   nifi-registry:
-    image: ghcr.io/netcracker/qubership-nifi-registry:latest@sha256:d4635806f922a6482602b86dae2616bb1113ef3adda371188d8e397d44ad092e
+    image: ghcr.io/netcracker/qubership-nifi-registry:latest@sha256:352759efa9934eac2f927a262f0ba9f926b4c80b9f1674094d8b45e3589680c2
     volumes:
       - nifi-reg-db:/opt/nifi-registry/nifi-registry-current/database
       - nifi-reg-flow:/opt/nifi-registry/nifi-registry-current/flow_storage
