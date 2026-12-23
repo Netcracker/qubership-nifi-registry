@@ -15,7 +15,7 @@
 ARG NIFI_REGISTRY_VERSION='2.13.0'
 ARG NIFI_REGISTRY_VERSION_SHA256='sha256:b4b9747a6ac2d90714f1835099319cf7eb88ab5b8fc4c5671d78b756ce6c5489'
 
-FROM ghcr.io/netcracker/qubership-java-base:25-alpine-2.6.2@sha256:1737e7070bac2bf6c7f15ee46d3d3bd3b2245aea4a0f803f676c4e39c288932b AS base
+FROM ghcr.io/netcracker/qubership-java-base:25-alpine-2.6.3@sha256:08459a175867266059a665a315344249d2dac8f7c6864b55c34831fc6d87de4f AS base
 LABEL org.opencontainers.image.authors="qubership.org"
 
 USER root
