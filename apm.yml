@@ -6,10 +6,10 @@ targets:
   - codex
 dependencies:
   apm:
-    - Netcracker/qubership-ai-packages/agent-packages/qubership-repo-essentials#e66ff2944d3538e43a048c269ad7a2a9ffd88e29 # main
-    - Netcracker/qubership-ai-packages/agent-packages/javadoc-authoring#e66ff2944d3538e43a048c269ad7a2a9ffd88e29 # main
-    - Netcracker/qubership-ai-packages/agent-packages/final-review#e66ff2944d3538e43a048c269ad7a2a9ffd88e29 # main
-    - Netcracker/qubership-ai-packages/agent-packages/test-authoring#e66ff2944d3538e43a048c269ad7a2a9ffd88e29 # main
+    - Netcracker/qubership-ai-packages/agent-packages/qubership-repo-essentials#15a49ae4b45fa2e99336e6faa5d228a89876fa89 # main
+    - Netcracker/qubership-ai-packages/agent-packages/javadoc-authoring#15a49ae4b45fa2e99336e6faa5d228a89876fa89 # main
+    - Netcracker/qubership-ai-packages/agent-packages/final-review#15a49ae4b45fa2e99336e6faa5d228a89876fa89 # main
+    - Netcracker/qubership-ai-packages/agent-packages/test-authoring#15a49ae4b45fa2e99336e6faa5d228a89876fa89 # main
     - Netcracker/qubership-nifi/agent-packages/qubership-nifi-linters#1fc291c9d0f8b565b7733fd7b72f6ceb75d6e96d # v2.10.4
     - git: Netcracker/qubership-nifi
       path: agent-packages/qubership-nifi-lint-hook
