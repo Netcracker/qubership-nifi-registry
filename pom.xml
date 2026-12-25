@@ -60,7 +60,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath />
     </parent>
 
@@ -78,7 +78,7 @@
         <hikari.cp.version>7.1.0</hikari.cp.version>
         <json.smart.version>2.6.1</json.smart.version>
         <jackson.databind.version>2.23.1</jackson.databind.version>
-        <spring-framework.version>7.1.0</spring-framework.version>
+        <spring-framework.version>7.1.1</spring-framework.version>
         <!--test libraries versions-->
         <testcontainers.version>1.21.4</testcontainers.version>
         <junit.jupiter.version>6.1.3</junit.jupiter.version>
